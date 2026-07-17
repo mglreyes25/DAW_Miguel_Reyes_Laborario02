@@ -1,0 +1,67 @@
+@model SistemaControlCalidad.Models.InspeccionCalidad
+
+@{
+    ViewData["Title"] = "Editar Inspección";
+}
+
+<h2>✏️ Editar Inspección</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="NumeroInspeccion" class="form-label"></label>
+        <input asp-for="NumeroInspeccion" class="form-control" />
+        <span asp-validation-for="NumeroInspeccion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Lote" class="form-label"></label>
+        <input asp-for="Lote" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Producto" class="form-label"></label>
+        <select asp-for="Producto" class="form-select" asp-items="@(new SelectList(ViewBag.Productos))"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Inspector" class="form-label"></label>
+        <select asp-for="Inspector" class="form-select" asp-items="@(new SelectList(ViewBag.Inspectores))"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CantidadInspeccionada" class="form-label"></label>
+        <input asp-for="CantidadInspeccionada" class="form-control" />
+        <span asp-validation-for="CantidadInspeccionada" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CantidadDefectuosa" class="form-label"></label>
+        <input asp-for="CantidadDefectuosa" class="form-control" />
+        <span asp-validation-for="CantidadDefectuosa" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TipoDefecto" class="form-label"></label>
+        <select asp-for="TipoDefecto" class="form-select" asp-items="@(new SelectList(ViewBag.TiposDefecto))"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Resultado" class="form-label"></label>
+        <select asp-for="Resultado" class="form-select" asp-items="@(new SelectList(ViewBag.Resultados))"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaInspeccion" class="form-label"></label>
+        <input asp-for="FechaInspeccion" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-warning">Actualizar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

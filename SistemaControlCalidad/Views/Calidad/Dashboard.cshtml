@@ -1,0 +1,86 @@
+@model SistemaControlCalidad.ViewModels.DashboardCalidadViewModel
+
+@{
+    ViewData["Title"] = "Dashboard de Calidad";
+}
+
+<h2>📊 Dashboard de Calidad</h2>
+<p class="text-muted">Actualizado: @Model.FechaServidor.ToString("dd/MM/yyyy HH:mm:ss")</p>
+
+<div class="row text-center mb-4">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Total Inspecciones</h5>
+            <h2>@Model.TotalInspecciones</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 border-success">
+            <h5>Aprobadas</h5>
+            <h2 class="text-success">@Model.TotalAprobadas</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 border-danger">
+            <h5>Rechazadas</h5>
+            <h2 class="text-danger">@Model.TotalRechazadas</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Tasa de Aprobación</h5>
+            <h2>@Model.TasaAprobacion%</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="alert alert-info">
+            <strong>Promedio de Defectos:</strong> @Model.PromedioDefectos%
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="alert alert-secondary">
+            <strong>Inspector Líder:</strong> @Model.InspectorLider
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="alert alert-warning">
+            <strong>Foco de Alerta (más defectos):</strong> @Model.ProductoConMasDefectos
+        </div>
+    </div>
+</div>
+
+<h4>Últimas 5 Inspecciones</h4>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>N° Inspección</th>
+            <th>Producto</th>
+            <th>Inspector</th>
+            <th>% Defecto</th>
+            <th>Resultado</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.UltimasCinco)
+        {
+            <tr>
+                <td>@item.NumeroInspeccion</td>
+                <td>@item.Producto</td>
+                <td>@item.Inspector</td>
+                <td>@item.PorcentajeDefectuoso%</td>
+                <td>
+                    <span class="badge @(item.Resultado == "Aprobado" ? "bg-success" : "bg-danger")">
+                        @item.Resultado
+                    </span>
+                </td>
+                <td>@item.FechaInspeccion.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">← Volver al listado</a>

@@ -1,0 +1,31 @@
+@model SistemaControlCalidad.Models.InspeccionCalidad
+
+@{
+    ViewData["Title"] = "Eliminar Inspección";
+}
+
+<h2>🗑️ Eliminar Inspección</h2>
+
+<div class="alert alert-warning">
+    ¿Está seguro que desea eliminar esta inspección? (No se permite eliminar inspecciones "Aprobadas")
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">N° Inspección</dt>
+    <dd class="col-sm-9">@Model.NumeroInspeccion</dd>
+
+    <dt class="col-sm-3">Lote</dt>
+    <dd class="col-sm-9">@Model.Lote</dd>
+
+    <dt class="col-sm-3">Producto</dt>
+    <dd class="col-sm-9">@Model.Producto</dd>
+
+    <dt class="col-sm-3">Resultado</dt>
+    <dd class="col-sm-9">@Model.Resultado</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

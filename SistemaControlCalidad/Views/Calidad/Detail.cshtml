@@ -1,0 +1,56 @@
+@model SistemaControlCalidad.ViewModels.InspeccionViewModel
+
+@{
+    ViewData["Title"] = "Detalle de Inspección";
+}
+
+<h2>📋 Detalle de Inspección</h2>
+
+<div class="card p-4">
+    <dl class="row">
+        <dt class="col-sm-3">N° Inspección</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.NumeroInspeccion</dd>
+
+        <dt class="col-sm-3">Lote</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.Lote</dd>
+
+        <dt class="col-sm-3">Producto</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.Producto</dd>
+
+        <dt class="col-sm-3">Inspector</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.Inspector</dd>
+
+        <dt class="col-sm-3">Cantidad Inspeccionada</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.CantidadInspeccionada</dd>
+
+        <dt class="col-sm-3">Cantidad Defectuosa</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.CantidadDefectuosa</dd>
+
+        <dt class="col-sm-3">% Defectuoso</dt>
+        <dd class="col-sm-9">@Model.PorcentajeDefectuoso%</dd>
+
+        <dt class="col-sm-3">Nivel de Calidad</dt>
+        <dd class="col-sm-9"><span class="badge bg-@Model.ColorIndicador">@Model.NivelCalidad</span></dd>
+
+        <dt class="col-sm-3">Tipo de Defecto</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.TipoDefecto</dd>
+
+        <dt class="col-sm-3">Resultado</dt>
+        <dd class="col-sm-9">
+            <span class="badge @(Model.Inspeccion.Resultado == "Aprobado" ? "bg-success" : "bg-danger")">
+                @Model.Inspeccion.Resultado
+            </span>
+        </dd>
+
+        <dt class="col-sm-3">Estado</dt>
+        <dd class="col-sm-9">@Model.EstadoDescriptivo</dd>
+
+        <dt class="col-sm-3">Fecha de Inspección</dt>
+        <dd class="col-sm-9">@Model.Inspeccion.FechaInspeccion.ToString("dd/MM/yyyy")</dd>
+    </dl>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Inspeccion.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">← Volver</a>
+</div>

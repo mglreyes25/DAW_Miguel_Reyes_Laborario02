@@ -1,0 +1,101 @@
+@model List<SistemaControlCalidad.ViewModels.InspeccionViewModel>
+
+@{
+    ViewData["Title"] = "Inspecciones de Calidad";
+}
+
+<h2>🔍 Inspecciones de Calidad</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert @(TempData["Error"] as bool? == true ? "alert-danger" : "alert-success")">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">+ Nueva Inspección</a>
+    <a asp-action="Dashboard" class="btn btn-outline-info">📊 Ver Dashboard</a>
+</div>
+
+<form asp-action="Buscar" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="texto" class="form-control" placeholder="Buscar por N°, lote, producto o inspector..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-secondary">Buscar</button>
+    </div>
+</form>
+
+<form asp-action="Filtrar" method="get" class="row g-2 mb-4">
+    <div class="col-auto">
+        <select name="producto" class="form-select">
+            <option value="">-- Producto --</option>
+            @foreach (var p in (List<string>)ViewBag.Productos)
+            {
+                <option value="@p">@p</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="inspector" class="form-select">
+            <option value="">-- Inspector --</option>
+            @foreach (var i in (List<string>)ViewBag.Inspectores)
+            {
+                <option value="@i">@i</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="resultado" class="form-select">
+            <option value="">-- Resultado --</option>
+            @foreach (var r in (List<string>)ViewBag.Resultados)
+            {
+                <option value="@r">@r</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-secondary">Filtrar</button>
+    </div>
+</form>
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>N° Inspección</th>
+            <th>Lote</th>
+            <th>Producto</th>
+            <th>Inspector</th>
+            <th>Insp. / Def.</th>
+            <th>% Defecto</th>
+            <th>Nivel</th>
+            <th>Resultado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Inspeccion.NumeroInspeccion</td>
+                <td>@item.Inspeccion.Lote</td>
+                <td>@item.Inspeccion.Producto</td>
+                <td>@item.Inspeccion.Inspector</td>
+                <td>@item.Inspeccion.CantidadInspeccionada / @item.Inspeccion.CantidadDefectuosa</td>
+                <td>@item.PorcentajeDefectuoso%</td>
+                <td><span class="badge bg-@item.ColorIndicador">@item.NivelCalidad</span></td>
+                <td>
+                    <span class="badge @(item.Inspeccion.Resultado == "Aprobado" ? "bg-success" : "bg-danger")">
+                        @item.Inspeccion.Resultado
+                    </span>
+                </td>
+                <td>
+                    <a asp-action="Detail" asp-route-id="@item.Inspeccion.Id" class="btn btn-sm btn-info">Ver</a>
+                    <a asp-action="Edit" asp-route-id="@item.Inspeccion.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Inspeccion.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
